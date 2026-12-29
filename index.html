@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#254f42"><title>行銷練習室｜120 題測驗</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a href="./" class="brand"><span class="logo">m.</span> 行銷練習室</a><span class="header-note">MARKETING / PRACTICE</span></header>
+<main>
+<section id="home">
+<div class="intro"><p class="eyebrow">一題一題，把觀念練熟。</p><h1>你的行銷知識，<br>準備好上場了嗎？</h1><p class="lead">從國際化到通路管理，選一個單元開始，<br class="desktop">或用一場綜合測驗，找到還需要加強的地方。</p><div class="stats"><span><b>120</b>道題目</span><span><b>6</b>個單元</span><span><b>∞</b>次練習</span></div></div>
+<div class="setup"><div class="section-title"><h2>設定這次練習</h2><span>01 — START</span></div><label for="subject">選擇單元</label><select id="subject"><option value="all">全部單元 · 120 題</option></select><div id="topics" class="topics"></div><div class="settings"><div><label for="count">測驗題數</label><select id="count"><option value="20">20 題</option><option value="10">10 題</option><option value="all">全部題目</option></select></div><div><label for="mode">作答模式</label><select id="mode"><option value="practice">練習 · 作答後看答案</option><option value="exam">測驗 · 交卷後看答案</option></select></div></div><label class="check"><input id="shuffle" type="checkbox" checked> 隨機出題</label><button id="start" class="primary wide">開始測驗 <span>↗</span></button><button id="resume" class="secondary wide" hidden>繼續上次作答</button><p class="small">作答進度自動儲存在此瀏覽器。</p></div>
+<p class="source">題目與標準答案依提供的題庫整理，未另行校訂內容。每題 5 分，另顯示百分制成績。</p>
+</section>
+<section id="quiz" hidden>
+<div class="quiz-top"><button id="back" class="text-button">← 返回設定</button><span id="quiz-mode"></span></div><div class="progress-label"><b id="position"></b><span id="answered"></span></div><div class="track"><div id="bar"></div></div>
+<div class="quiz-layout"><article class="question-card"><p class="eyebrow" id="unit"></p><h1 id="question" tabindex="-1"></h1><fieldset id="options"><legend class="sr-only">選擇答案</legend></fieldset><div id="feedback" role="status" hidden></div><div class="navigation"><button id="prev" class="secondary">← 上一題</button><button id="next" class="primary">下一題 →</button></div></article><aside><h2>題目導覽</h2><p class="small">點選題號可跳題</p><div id="numbers"></div><p class="small">● 已作答　○ 尚未作答</p><button id="submit" class="primary wide">交卷看成績</button></aside></div>
+</section>
+<section id="results" hidden><p class="eyebrow">PRACTICE COMPLETE</p><h1 tabindex="-1" id="result-title">每一次練習，都是進步。</h1><div class="result-card"><div><span class="small">百分制成績</span><div id="score"></div></div><div id="summary"></div></div><div class="result-actions"><button id="retry" class="primary">只練錯題與未答題</button><button id="again" class="secondary">重新測驗</button><button id="home-button" class="text-button">返回設定 ↗</button></div><div class="section-title"><h2>作答回顧</h2><label class="check"><input id="only-wrong" type="checkbox"> 只看錯題與未答</label></div><div id="review"></div></section>
+</main><footer><span>行銷練習室</span><span>保持好奇，持續練習。</span></footer>
+<script src="questions.js"></script><script src="app.js"></script>
+</body></html>
