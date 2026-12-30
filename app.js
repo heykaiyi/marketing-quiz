@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const KEY='marketing-quiz-v1';
 const sections=[...new Set(QUESTIONS.map(q=>q.section))];
 let session=null;
-for(const name of sections){const o=document.createElement('option');o.value=name;o.textContent=name+' · 20 題';$('subject').append(o);const t=document.createElement('span');t.className='topic';t.textContent=name;$('topics').append(t)}
+for(const name of sections){const o=document.createElement('option');o.value=name;o.textContent=name+' · '+QUESTIONS.filter(q=>q.section===name).length+' 題';$('subject').append(o);const t=document.createElement('span');t.className='topic';t.textContent=name;$('topics').append(t)}
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(session))}catch{}};
 function valid(s){return s&&Array.isArray(s.ids)&&s.ids.length>0&&new Set(s.ids).size===s.ids.length&&s.ids.every(id=>QUESTIONS.some(q=>q.id===id))&&s.answers&&typeof s.answers==='object'&&s.ids.every(id=>s.answers[id]===undefined||Number.isInteger(s.answers[id])&&s.answers[id]>=0&&s.answers[id]<QUESTIONS.find(q=>q.id===id).options.length)&&Number.isInteger(s.index)&&s.index>=0&&s.index<s.ids.length&&['practice','exam'].includes(s.mode)}
@@ -12,7 +12,7 @@ function show(id){for(const x of ['home','quiz','results'])$(x).hidden=x!==id;wi
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function launch(ids,mode){session={ids,mode,index:0,answers:{},finished:false};save();show('quiz');render()}
 $('start').onclick=()=>{let qs=QUESTIONS.filter(q=>$('subject').value==='all'||q.section===$('subject').value);if($('shuffle').checked)shuffle(qs);const count=$('count').value==='all'?qs.length:Math.min(Number($('count').value),qs.length);launch(qs.slice(0,count).map(q=>q.id),$('mode').value)};
-$('subject').onchange=()=>{const all=$('subject').value==='all';$('count').options[2].textContent=all?'全部 120 題':'全部 20 題'};
+$('subject').onchange=()=>{const all=$('subject').value==='all';$('count').options[2].textContent=all?'全部 '+QUESTIONS.length+' 題':'全部 '+QUESTIONS.filter(q=>q.section===$('subject').value).length+' 題'};
 $('resume').onclick=()=>{session=read();if(!valid(session))return;if(session.finished)results();else{show('quiz');render()}};
 function current(){return QUESTIONS.find(q=>q.id===session.ids[session.index])}
 function render(){const q=current(),a=session.answers[q.id],locked=session.mode==='practice'&&a!==undefined;
